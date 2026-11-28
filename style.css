@@ -1263,3 +1263,150 @@ strong{font-weight:700}
   .hero h1{font-size:clamp(3.2rem,17vw,5rem)}
   .hero{padding-bottom:110px}
 }
+
+
+/* ==========================================================================
+   ÁREAS v4 — painéis mais claros, com brilho e acabamento
+   ========================================================================== */
+
+/* Tons um pouco mais claros em todo o site */
+:root{
+  --void:#0b0b12;
+  --obsidian:#16161f;
+  --graphite:#292935;
+  --smoke:#aaaab5;
+  --line:rgba(245,243,239,.12);
+  --line-strong:rgba(245,243,239,.26);
+}
+.ambient i{opacity:.34}
+.ambient i:last-child{opacity:.2}
+
+/* Cada área vira um painel: fundo mais claro, borda de luz e cantos arredondados */
+.about-card,.tech,.projects,.contact{
+  position:relative;
+  width:min(1520px,100% - 24px);
+  margin:clamp(40px,6vw,96px) auto 0;
+  border:1px solid var(--line);
+  border-radius:clamp(22px,3vw,40px);
+  background:
+    radial-gradient(60% 70% at 0% 0%,rgba(124,58,237,.20),transparent 70%),
+    radial-gradient(50% 60% at 100% 100%,rgba(34,211,238,.13),transparent 70%),
+    linear-gradient(160deg,rgba(40,38,64,.62),rgba(24,24,36,.6) 55%,rgba(18,30,40,.55));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 50px 120px -60px rgba(124,58,237,.55);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+/* fio de luz no topo de cada painel */
+.about-card::before,.tech::before,.projects::before,.contact::before{
+  content:'';position:absolute;top:-1px;left:12%;width:76%;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--laser),var(--plasma),transparent);
+  filter:drop-shadow(0 0 8px rgba(34,211,238,.7));
+}
+.about-card{padding:clamp(32px,5vw,80px) var(--gutter)}
+.tech,.projects{padding:clamp(48px,6vw,104px) 0}
+.contact{padding:clamp(48px,6vw,104px) 0 clamp(40px,5vw,80px);border-top:1px solid var(--line)}
+.contact{margin-bottom:clamp(40px,6vw,96px)}
+
+/* Etiqueta mono acima de cada título */
+.tech .section-title::before,.projects .section-title::before,.contact .section-title::before{
+  display:block;margin-bottom:18px;white-space:nowrap;
+  font-family:var(--font-mono);font-weight:500;font-size:var(--step--1);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--laser);line-height:1.2;
+}
+.tech .section-title::before{content:'// 01 — stack'}
+.projects .section-title::before{content:'// 02 — trabalhos'}
+.contact .section-title::before{content:'// 03 — vamos conversar'}
+
+/* Cards de tecnologia mais vivos */
+.tech-item{
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),var(--obsidian);
+  border-color:var(--line);
+}
+.tech-item i,.tech-txt{color:color-mix(in srgb,var(--c) 70%,var(--smoke))}
+
+/* Linhas de projeto com superfície própria */
+.project-card{background-color:rgba(255,255,255,.025)}
+.project-card:hover,.project-card:focus-visible{background-color:rgba(124,58,237,.08)}
+.project-card{padding-inline:clamp(10px,1.4vw,22px);border-radius:18px}
+.project-card::after{inset:0}
+.project-thumb{border-color:var(--line-strong)}
+.projects-grid{border-bottom:0;display:flex;flex-direction:column;gap:10px}
+
+/* Contato: linhas em cartões suaves */
+.contact-links{border-bottom:0;gap:10px}
+.contact-link{border-top:0;padding-inline:clamp(14px,2vw,28px);border-radius:18px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.contact-link:hover,.contact-link:focus-visible{background:rgba(34,211,238,.07);border-color:rgba(34,211,238,.4)}
+
+footer{border-top:0}
+
+/* ==========================================================================
+   MOBILE v4 — foto centralizada e barra do topo sem ficar fixa
+   ========================================================================== */
+@media (max-width:700px){
+  /* a barra do começo rola junto com a página */
+  header{position:absolute}
+  header.scrolled{padding:18px 0;background:none;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+  /* foto redonda (a "bola") centralizada */
+  .hero-top{justify-items:center}
+  .hero-photo{margin-inline:auto}
+
+  .about-card,.tech,.projects,.contact{width:calc(100% - 20px)}
+  .about-card{padding:32px 20px}
+  .project-card{padding-inline:10px}
+}
+
+
+/* ==========================================================================
+   LEITURA FÁCIL v6 — letras maiores, mais contraste, botões grandes, menos movimento
+   ========================================================================== */
+:root{
+  --bone:#ffffff;
+  --smoke:#dcdce4;                       /* cinza bem claro: lê fácil sobre o fundo escuro */
+  --line:rgba(255,255,255,.22);
+  --line-strong:rgba(255,255,255,.4);
+  --step--1:clamp(1rem,.98rem + .15vw,1.1rem);   /* textos pequenos agora com 16px+ */
+  --step-0:clamp(1.2rem,1.12rem + .3vw,1.375rem);/* texto base ~19-22px */
+  --step-1:clamp(1.4rem,1.25rem + .6vw,1.75rem);
+  --font-mono:var(--font-body);          /* rótulos pequenos na fonte normal (mais legível) */
+}
+body{line-height:1.65}
+
+/* Sem efeitos que atrapalham: cursor customizado, ondas, estrelas */
+.cursor-dot,.cursor-ring,.ripple,.stars,.spotlight{display:none!important}
+.has-cursor,.has-cursor a,.has-cursor button{cursor:auto}
+.has-cursor a,.has-cursor button{cursor:pointer}
+/* cartões e botões ficam parados (sem inclinar nem "fugir" do mouse) */
+.project-card,.btn,.contact-link{transform:none!important}
+
+/* Letras: nada de caixa-alta espaçada em textos pequenos */
+.tech-group h3,.tech .section-title::before,.projects .section-title::before,.contact .section-title::before,.subtitle-role,.project-link,.tech-txt{
+  text-transform:none;letter-spacing:.01em;
+}
+.tech-group h3,.project-link,.subtitle-role{font-weight:600;color:var(--bone)}
+.project-card p,.hero p,.tech-lead,.contact .container>p,.about-card p{color:var(--smoke);line-height:1.6}
+.project-card p b,.project-card p strong,.hero p b,.hero p strong,.about-card p b,.about-card p strong{color:#fff}
+.project-card h3{font-weight:700}
+
+/* Botões e links grandes, fáceis de tocar */
+.btn{min-height:60px;padding:16px 34px;font-size:1.2rem;font-weight:700}
+.btn-ghost{border:2px solid var(--line-strong)}
+.contact-link{min-height:72px;font-size:clamp(1.3rem,1.1rem + 1vw,1.8rem);font-weight:600}
+.project-link{font-size:1.15rem}
+.tech-item{min-height:96px}
+
+/* Foco do teclado bem visível */
+a:focus-visible,button:focus-visible,.project-card:focus-visible{
+  outline:3px solid #ffd54a;outline-offset:4px;border-radius:12px;
+}
+
+/* Barra do topo com leitura clara */
+.logo{font-size:1.2rem}
+.subtitle-role{font-size:1.05rem}
+
+/* Letreiro em movimento fica parado (distrai na leitura) */
+.marquee-track{animation:none!important;transform:none!important}
+
+@media (max-width:560px){
+  .btn{width:100%;justify-content:center}
+  .subtitle-role{display:block;font-size:1rem}
+}
