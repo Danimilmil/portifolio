@@ -1410,6 +1410,7 @@ a:focus-visible,button:focus-visible,.project-card:focus-visible{
   .btn{width:100%;justify-content:center}
   .subtitle-role{display:block;font-size:1rem}
 }
+<<<<<<< HEAD
 
 /* Topo no celular: uma linha só, sem nome repetido nem quebra de texto */
 @media (max-width:700px){
@@ -1420,3 +1421,5 @@ a:focus-visible,button:focus-visible,.project-card:focus-visible{
   .subtitle-role{display:block;font-size:.95rem;white-space:nowrap}
   .subtitle-role::before{display:none}
 }
+=======
+>>>>>>> 454d05d94496790cd75f03da5348d2388143244d
