@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const onScroll = () => {
     const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
     header.classList.toggle('scrolled', y > 40);
+    document.documentElement.style.setProperty('--hero', Math.min(1, y / (innerHeight * .9)));
     document.documentElement.style.setProperty('--scroll', max > 0 ? y / max : 0);
     if (photo && !reduce) {
       const r = photo.getBoundingClientRect();
@@ -27,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     .map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}"><span>${w}</span></span>`).join(' ');
 
   // Revelação ao rolar
-  const targets = document.querySelectorAll('.about-card > *, .section-title, .project-card, .contact-link, .contact .container > p');
+  const targets = document.querySelectorAll('.about-card > *, .section-title, .tech-lead, .tech-group, .tech-item, .marquee, .project-card, .contact-link, .contact .container > p');
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
@@ -109,4 +110,82 @@ document.addEventListener('DOMContentLoaded', () => {
       if (d < 160) { ctx.strokeStyle = `rgba(34,211,238,${(1 - d / 160) * .5})`; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
     }
   })();
+
+  // Cursor imersivo (anel que segue com atraso + rótulo nos projetos)
+  if (fine) {
+    document.documentElement.classList.add('has-cursor');
+    const dot = document.querySelector('.cursor-dot'), ring = document.querySelector('.cursor-ring'), lab = ring.querySelector('span');
+    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px,${my}px)`; }, { passive: true });
+    addEventListener('pointerover', e => {
+      const card = e.target.closest('.project-card'), hot = e.target.closest('a, button');
+      ring.classList.toggle('label', !!card); ring.classList.toggle('hot', !!hot && !card);
+      lab.textContent = card ? 'Abrir' : '';
+    });
+    (function follow() { rx += (mx - rx) * .16; ry += (my - ry) * .16; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(follow); })();
+  }
+
+  // Foto do hero: parallax com o mouse
+  const hp = document.querySelector('.hero-photo img');
+  if (hp && fine) addEventListener('pointermove', e => {
+    hp.style.setProperty('--hx', ((e.clientX / innerWidth - .5) * -26) + 'px');
+    hp.style.setProperty('--hy', ((e.clientY / innerHeight - .5) * -26) + 'px');
+  }, { passive: true });
+
+  // Tecnologias: brilho na cor da tecnologia + inclinação
+  document.querySelectorAll('.tech-item').forEach(t => {
+    t.addEventListener('pointermove', e => {
+      const r = t.getBoundingClientRect();
+      t.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      t.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Foto redonda: inclinação 3D com o mouse
+  const hph = document.querySelector('.hero-photo');
+  if (hph && fine) addEventListener('pointermove', e => {
+    const rx = (e.clientY / innerHeight - .5) * -14, ry = (e.clientX / innerWidth - .5) * 14;
+    hph.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  }, { passive: true });
+
+  // Estrelas em profundidade: viram rastros conforme a velocidade do scroll
+  const sc = document.querySelector('.stars'), sx = sc.getContext('2d');
+  let SW, SH, stars = [], lastY = scrollY, vel = 0;
+  const sres = () => {
+    SW = sc.width = innerWidth; SH = sc.height = innerHeight;
+    stars = Array.from({ length: Math.min(120, Math.floor(SW * SH / 14000)) }, () => ({ x: Math.random() * SW, y: Math.random() * SH, z: .2 + Math.random() * .8 }));
+  };
+  sres(); addEventListener('resize', sres);
+  (function sloop() {
+    requestAnimationFrame(sloop);
+    const dy = scrollY - lastY; lastY = scrollY; vel += (dy - vel) * .12;
+    sx.clearRect(0, 0, SW, SH);
+    for (const s of stars) {
+      s.y -= (.12 + Math.abs(vel) * .5) * s.z * (vel < 0 ? -1 : 1);
+      if (s.y < -20) s.y = SH + 10; if (s.y > SH + 20) s.y = -10;
+      sx.strokeStyle = `rgba(${s.z > .65 ? '34,211,238' : '167,139,250'},${.25 + s.z * .55})`;
+      sx.lineWidth = s.z * 1.6; sx.lineCap = 'round';
+      sx.beginPath(); sx.moveTo(s.x, s.y); sx.lineTo(s.x, s.y + Math.min(60, Math.abs(vel) * 3 * s.z) + .1); sx.stroke();
+    }
+  })();
+
+  // Onda ao clicar
+  addEventListener('pointerdown', e => {
+    const d = document.createElement('i'); d.className = 'ripple';
+    d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px';
+    document.body.appendChild(d); setTimeout(() => d.remove(), 900);
+  });
+
+  // Título do projeto "decodifica" ao passar o mouse
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&';
+  document.querySelectorAll('.project-card').forEach(card => {
+    const h = card.querySelector('h3'), orig = h.textContent; let t;
+    card.addEventListener('pointerenter', () => {
+      let f = 0; clearInterval(t);
+      t = setInterval(() => {
+        h.textContent = [...orig].map((c, i) => c === ' ' || i < f / 2 ? c : chars[Math.random() * chars.length | 0]).join('');
+        if (++f > orig.length * 2) { clearInterval(t); h.textContent = orig; }
+      }, 28);
+    });
+  });
 });

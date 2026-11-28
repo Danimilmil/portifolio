@@ -52,10 +52,14 @@
 <body>
     <div class="progress" aria-hidden="true"></div>
     <div class="spotlight" aria-hidden="true"></div>
+    <div class="ambient" aria-hidden="true"><i></i><i></i></div>
+    <canvas class="stars" aria-hidden="true"></canvas>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"><span></span></div>
    
     <header>
         <div class="container">
-            <div class="logo">Meus Projetos</div>
+            <div class="logo">Daniel Dias</div>
             <div class="header-subtitles">
                 <div class="subtitle-name">Daniel Dias</div>
                 <div class="subtitle-role">Desenvolvedor Web</div>
@@ -66,8 +70,17 @@
     <section class="hero">
         <canvas class="hero-canvas" aria-hidden="true"></canvas>
         <div class="container">
-            <h1>Meus Projetos</h1>
-            <p>Confira abaixo alguns dos sites e aplicações que desenvolvi. Toque em um card para abrir o projeto.</p>
+            <div class="hero-top">
+                <h1>Daniel Dias</h1>
+                <div class="hero-photo">
+                    <span class="orbit o1" aria-hidden="true"><i></i></span>
+                    <span class="orbit o2" aria-hidden="true"><i></i></span>
+                    <div class="photo-circle">
+                        <img src="foto-daniel.jpg" alt="Foto de Daniel Dias" width="360" height="450" fetchpriority="high">
+                    </div>
+                </div>
+            </div>
+            <p>Confira abaixo alguns dos <strong>sites</strong> e <strong>aplicações</strong> que desenvolvi. Toque em um card para <strong>abrir o projeto</strong>.</p>
             <div class="hero-actions">
                 <a href="#projetos" class="btn btn-primary">Ver projetos</a>
                 <a href="#contato" class="btn btn-ghost">Falar comigo</a>
@@ -76,110 +89,154 @@
     </section>
 
   
+
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>React Native</span><span>Node.js</span><span>Express.js</span><span>Python</span><span>MySQL</span><span>Linux</span><span>Git</span><span>GitHub</span><span>Figma</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>React Native</span><span>Node.js</span><span>Express.js</span><span>Python</span><span>MySQL</span><span>Linux</span><span>Git</span><span>GitHub</span><span>Figma</span></div>
+    </div>
+
     <aside class="about-card" aria-label="Sobre mim">
         <div class="about-photo" data-parallax>
             <img src="foto-daniel.jpg" alt="Foto de Daniel Dias" width="360" height="450">
         </div>
         <h2>Sobre Mim</h2>
-        <p>Sou o Daniel Dias, desenvolvedor web em constante evolução, com experiência em criar sites e aplicações funcionais. Meu foco é entregar soluções que atendam às necessidades dos usuários.</p>
-        <div class="skills">
-            <span class="skill">HTML</span>
-            <span class="skill">CSS</span>
-            <span class="skill">JavaScript</span>
-            <span class="skill">React</span>
-            <span class="skill">Responsive Design</span>
-            <span class="skill">React Native</span>
-            <span class="skill">Python</span>
-            <span class="skill">Linux</span>
-            <span class="skill">TypeScript</span>
-            <span class="skill">MySQL</span>
-            <span class="skill">Express.js</span>
-            <span class="skill">Node.js</span>
-        </div>
+        <p>Sou o <strong>Daniel Dias</strong>, <strong>desenvolvedor web</strong> em constante evolução, com experiência em criar <strong>sites e aplicações funcionais</strong>. Meu foco é entregar <strong>soluções</strong> que atendam às necessidades dos usuários.</p>
     </aside>
+
+
+    <section class="tech" id="tecnologias">
+        <div class="container">
+            <h2 class="section-title">Tecnologias</h2>
+            <p class="tech-lead">As ferramentas que uso para transformar <strong>ideias</strong> em <strong>sites e aplicações</strong>.</p>
+            <div class="tech-groups">
+                <div class="tech-group">
+                    <h3>Front-end</h3>
+                    <div class="tech-grid">
+                        <div class="tech-item" style="--c:#e34f26"><i class="fab fa-html5"></i><span>HTML5</span></div><div class="tech-item" style="--c:#1572b6"><i class="fab fa-css3-alt"></i><span>CSS3</span></div><div class="tech-item" style="--c:#f7df1e"><i class="fab fa-js"></i><span>JavaScript</span></div><div class="tech-item" style="--c:#3178c6"><b class="tech-txt">TS</b><span>TypeScript</span></div><div class="tech-item" style="--c:#61dafb"><i class="fab fa-react"></i><span>React</span></div><div class="tech-item" style="--c:#22d3ee"><i class="fas fa-laptop-code"></i><span>Responsive Design</span></div>
+                    </div>
+                </div>
+                <div class="tech-group">
+                    <h3>Back-end & Dados</h3>
+                    <div class="tech-grid">
+                        <div class="tech-item" style="--c:#5fa04e"><i class="fab fa-node-js"></i><span>Node.js</span></div><div class="tech-item" style="--c:#e5e5e5"><i class="fas fa-server"></i><span>Express.js</span></div><div class="tech-item" style="--c:#ffd43b"><i class="fab fa-python"></i><span>Python</span></div><div class="tech-item" style="--c:#00a1d6"><i class="fas fa-database"></i><span>MySQL</span></div>
+                    </div>
+                </div>
+                <div class="tech-group">
+                    <h3>Mobile</h3>
+                    <div class="tech-grid">
+                        <div class="tech-item" style="--c:#61dafb"><i class="fas fa-mobile-screen-button"></i><span>React Native</span></div>
+                    </div>
+                </div>
+                <div class="tech-group">
+                    <h3>Ferramentas</h3>
+                    <div class="tech-grid">
+                        <div class="tech-item" style="--c:#f05032"><i class="fab fa-git-alt"></i><span>Git</span></div><div class="tech-item" style="--c:#f5f3ef"><i class="fab fa-github"></i><span>GitHub</span></div><div class="tech-item" style="--c:#3b82f6"><i class="fas fa-code"></i><span>VS Code</span></div><div class="tech-item" style="--c:#a259ff"><i class="fab fa-figma"></i><span>Figma</span></div><div class="tech-item" style="--c:#fcc624"><i class="fab fa-linux"></i><span>Linux</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <section class="projects" id="projetos">
         <div class="container">
-            <h2 class="section-title">Projetos Desenvolvidos</h2>
+            <h2 class="section-title">Meus Projetos</h2>
             <div class="projects-grid">
-                <a class="project-card" href="https://airplane-smoky.vercel.app/" target="_blank" rel="noopener">
-                    <div class="project-icon">
-                        <i class="fas fa-plane"></i>
+                <a class="project-card" href="https://vitale-kohl.vercel.app/" target="_blank" rel="noopener">
+                    <div class="project-thumb">
+                        <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fvitale-kohl.vercel.app%2F?w=800&h=500" alt="Prévia do projeto Vitalé Saúde" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+                        <div class="project-icon"><i class="fas fa-heartbeat"></i></div>
                     </div>
-                    <h3>AirPlane</h3>
-                    <p>Plataforma de viagens aéreas para pesquisar voos e planejar a próxima viagem com facilidade.</p>
-                    <span class="project-link">Ver Projeto</span>
-                </a>
-                <a class="project-card" href="https://elitefit-self.vercel.app/" target="_blank" rel="noopener">
-                    <div class="project-icon">
-                        <i class="fas fa-dumbbell"></i>
-                    </div>
-                    <h3>EliteFit</h3>
-                    <p>Plataforma fitness para quem quer treinar com foco, acompanhar a evolução e manter a rotina em dia.</p>
-                    <span class="project-link">Ver Projeto</span>
-                </a>
-                <a class="project-card" href="https://skyroute-beta.vercel.app/" target="_blank" rel="noopener">
-                    <div class="project-icon">
-                        <i class="fas fa-plane-departure"></i>
-                    </div>
-                    <h3>SkyRoute</h3>
-                    <p>Website para empresa com informações, serviços e formulário de contato.</p>
+                    <h3>Vitalé Saúde</h3>
+                    <p>Plataforma digital de saúde com informações sobre serviços, <strong>agendamento de consultas</strong> e orientações para pacientes.</p>
                     <span class="project-link">Ver Projeto</span>
                 </a>
                 <a class="project-card" href="https://cosmo-galaxia.vercel.app/" target="_blank" rel="noopener">
-                    <div class="project-icon">
-                        <i class="fas fa-user-astronaut"></i>
+                    <div class="project-thumb">
+                        <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fcosmo-galaxia.vercel.app%2F?w=800&h=500" alt="Prévia do projeto CosmoGalaxia" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+                        <div class="project-icon"><i class="fas fa-user-astronaut"></i></div>
                     </div>
                     <h3>CosmoGalaxia</h3>
-                    <p>Experiência visual sobre o espaço para explorar galáxias e curiosidades do universo.</p>
+                    <p>Experiência visual sobre o espaço para explorar <strong>galáxias</strong> e curiosidades do universo.</p>
                     <span class="project-link">Ver Projeto</span>
                 </a>
                 <a class="project-card" href="https://calculadorameis.vercel.app/" target="_blank" rel="noopener">
-                    <div class="project-icon">
-                        <i class="fas fa-calculator"></i>
+                    <div class="project-thumb">
+                        <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fcalculadorameis.vercel.app%2F?w=800&h=500" alt="Prévia do projeto Calculadora de MEI's" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+                        <div class="project-icon"><i class="fas fa-calculator"></i></div>
                     </div>
                     <h3>Calculadora de MEI's</h3>
-                    <p>Calculadora para microempreendedores individuais fazerem as contas do negócio de forma rápida e simples.</p>
+                    <p>Calculadora para <strong>microempreendedores individuais</strong> fazerem as contas do negócio de forma rápida e simples.</p>
                     <span class="project-link">Ver Projeto</span>
                 </a>
-                <a class="project-card" href="https://vitale-kohl.vercel.app/" target="_blank" rel="noopener">
-                    <div class="project-icon">
-                        <i class="fas fa-heartbeat"></i>
+                <a class="project-card" href="https://esteticaeclat.vercel.app/" target="_blank" rel="noopener">
+                    <div class="project-thumb">
+                        <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Festeticaeclat.vercel.app%2F?w=800&h=500" alt="Prévia do projeto Éclat Estética" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+                        <div class="project-icon"><i class="fas fa-spa"></i></div>
                     </div>
-                    <h3>Vitalé Saúde</h3>
-                    <p>Plataforma digital de saúde com informações sobre serviços, agendamento de consultas e orientações para pacientes.</p>
+                    <h3>Éclat Estética</h3>
+                    <p>Site para clínica de estética com apresentação de <strong>tratamentos</strong>, serviços e contato para agendamento.</p>
+                    <span class="project-link">Ver Projeto</span>
+                </a>
+                <a class="project-card" href="https://skyroute-beta.vercel.app/" target="_blank" rel="noopener">
+                    <div class="project-thumb">
+                        <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fskyroute-beta.vercel.app%2F?w=800&h=500" alt="Prévia do projeto SkyRoute" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+                        <div class="project-icon"><i class="fas fa-plane-departure"></i></div>
+                    </div>
+                    <h3>SkyRoute</h3>
+                    <p>Website para empresa com informações, serviços e <strong>formulário de contato</strong>.</p>
+                    <span class="project-link">Ver Projeto</span>
+                </a>
+                <a class="project-card" href="https://elitefit-self.vercel.app/" target="_blank" rel="noopener">
+                    <div class="project-thumb">
+                        <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Felitefit-self.vercel.app%2F?w=800&h=500" alt="Prévia do projeto EliteFit" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+                        <div class="project-icon"><i class="fas fa-dumbbell"></i></div>
+                    </div>
+                    <h3>EliteFit</h3>
+                    <p>Plataforma fitness para quem quer treinar com foco, <strong>acompanhar a evolução</strong> e manter a rotina em dia.</p>
                     <span class="project-link">Ver Projeto</span>
                 </a>
                 <a class="project-card" href="https://kakeibo-beta-six.vercel.app/" target="_blank" rel="noopener">
-                    <div class="project-icon">
-                        <i class="fas fa-wallet"></i>
+                    <div class="project-thumb">
+                        <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fkakeibo-beta-six.vercel.app%2F?w=800&h=500" alt="Prévia do projeto Kakeibo" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+                        <div class="project-icon"><i class="fas fa-wallet"></i></div>
                     </div>
                     <h3>Kakeibo</h3>
-                    <p>Organizador financeiro pessoal inspirado no método japonês Kakeibo, para registrar receitas, despesas e planejar seus gastos.</p>
+                    <p>Organizador financeiro pessoal inspirado no <strong>método japonês Kakeibo</strong>, para registrar receitas, despesas e planejar seus gastos.</p>
+                    <span class="project-link">Ver Projeto</span>
+                </a>
+                <a class="project-card" href="https://airplane-smoky.vercel.app/" target="_blank" rel="noopener">
+                    <div class="project-thumb">
+                        <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fairplane-smoky.vercel.app%2F?w=800&h=500" alt="Prévia do projeto AirPlane" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+                        <div class="project-icon"><i class="fas fa-plane"></i></div>
+                    </div>
+                    <h3>AirPlane</h3>
+                    <p>Plataforma de viagens aéreas para <strong>pesquisar voos</strong> e planejar a próxima viagem com facilidade.</p>
                     <span class="project-link">Ver Projeto</span>
                 </a>
                 <a class="project-card" href="https://climago-eight.vercel.app/" target="_blank" rel="noopener">
-                    <div class="project-icon">
-                        <i class="fas fa-sun"></i>
+                    <div class="project-thumb">
+                        <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fclimago-eight.vercel.app%2F?w=800&h=500" alt="Prévia do projeto ClimaTech" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+                        <div class="project-icon"><i class="fas fa-sun"></i></div>
                     </div>
                     <h3>ClimaTech</h3>
-                    <p>Previsão do tempo em tempo real com dados de clima, temperatura, umidade e velocidade do vento para qualquer cidade do mundo.</p>
+                    <p>Previsão do tempo em <strong>tempo real</strong> com dados de clima, temperatura, umidade e velocidade do vento para qualquer cidade do mundo.</p>
                     <span class="project-link">Ver Projeto</span>
                 </a>
                 <a class="project-card" href="https://cepexpress.vercel.app/" target="_blank" rel="noopener">
-                    <div class="project-icon">
-                        <i class="fas fa-cloud-upload-alt"></i>
+                    <div class="project-thumb">
+                        <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fcepexpress.vercel.app%2F?w=800&h=500" alt="Prévia do projeto CEP Express" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+                        <div class="project-icon"><i class="fas fa-cloud-upload-alt"></i></div>
                     </div>
                     <h3>CEP Express</h3>
-                    <p>Consulta de endereços a partir do CEP utilizando API pública. Preencha automaticamente logradouro, bairro, cidade e estado.</p>
+                    <p>Consulta de endereços a partir do CEP utilizando <strong>API pública</strong>. Preencha automaticamente logradouro, bairro, cidade e estado.</p>
                     <span class="project-link">Ver Projeto</span>
                 </a>
                 <a class="project-card" href="https://blocodenotasprojeto.vercel.app/" target="_blank" rel="noopener">
-                    <div class="project-icon">
-                        <i class="fas fa-sticky-note"></i>
+                    <div class="project-thumb">
+                        <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fblocodenotasprojeto.vercel.app%2F?w=800&h=500" alt="Prévia do projeto Bloco de Notas" width="800" height="500" loading="lazy" decoding="async" onerror="this.remove()">
+                        <div class="project-icon"><i class="fas fa-sticky-note"></i></div>
                     </div>
                     <h3>Bloco de Notas</h3>
-                    <p>Aplicativo simples usado para escrever, editar e salvar textos. Ideal para textos puros, sem formatações avançadas.</p>
+                    <p>Aplicativo simples usado para <strong>escrever, editar e salvar</strong> textos. Ideal para textos puros, sem formatações avançadas.</p>
                     <span class="project-link">Ver Projeto</span>
                 </a>
             </div>
@@ -190,7 +247,7 @@
     <section class="contact" id="contato">
         <div class="container">
             <h2 class="section-title">Contato</h2>
-            <p>Entre em contato comigo através dos links abaixo</p>
+            <p>Entre em <strong>contato</strong> comigo através dos links abaixo</p>
             
             <div class="contact-links">
                 <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ddias6574@gmail.com" class="contact-link">
