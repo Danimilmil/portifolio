@@ -175,17 +175,4 @@ document.addEventListener('DOMContentLoaded', () => {
     d.style.left = e.clientX + 'px'; d.style.top = e.clientY + 'px';
     document.body.appendChild(d); setTimeout(() => d.remove(), 900);
   });
-
-  // Título do projeto "decodifica" ao passar o mouse
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&';
-  document.querySelectorAll('.project-card').forEach(card => {
-    const h = card.querySelector('h3'), orig = h.textContent; let t;
-    card.addEventListener('pointerenter', () => {
-      let f = 0; clearInterval(t);
-      t = setInterval(() => {
-        h.textContent = [...orig].map((c, i) => c === ' ' || i < f / 2 ? c : chars[Math.random() * chars.length | 0]).join('');
-        if (++f > orig.length * 2) { clearInterval(t); h.textContent = orig; }
-      }, 28);
-    });
-  });
 });
