@@ -1,6 +1,11 @@
 # Portfólio — Daniel Dias
 
-Site estático publicado na Vercel.
+Site estático publicado na Vercel. Visual premium (preto/grafite com gradientes violeta), 15 projetos em destaque, menu responsivo e animações suaves que respeitam `prefers-reduced-motion`.
+
+## Estrutura
+- `index.html`: conteúdo, SEO e dados estruturados.
+- `style.css`: tokens, layout e responsividade.
+- `script.js`: menu mobile, revelação ao rolar e efeitos de hover.
 
 ## SEO incluído
 - Título e descrição da página.
