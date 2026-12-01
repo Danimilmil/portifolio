@@ -13,7 +13,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});
     links.forEach((a,i)=>a.classList.toggle('on',i===cur));
   };
-  onScroll();addEventListener('scroll',onScroll,{passive:true});
+  let tk=0;const req=()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;onScroll()})}};
+  onScroll();addEventListener('scroll',req,{passive:true});
 
   // Menu mobile
   const bg=$('.burger'),nav=$('#menu');
@@ -28,11 +29,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   $$('.rv').forEach(el=>{el.style.setProperty('--d',(Array.prototype.indexOf.call(el.parentElement.children,el)%3)*90+'ms');io.observe(el)});
 
   // Brilho que segue o cursor nos cards
-  $$('.card,.pc').forEach(c=>c.addEventListener('pointermove',e=>{
+  if(matchMedia('(hover: hover)').matches)$$('.card,.pc').forEach(c=>c.addEventListener('pointermove',e=>{
     const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px');
   }));
 
-  if(reduce)return;
+  if(reduce||matchMedia('(max-width: 900px), (hover: none)').matches)return;
   // Constelação discreta no hero
   const cv=$('.hero canvas'),x=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);
   let W,H,pts=[],run=true,m={x:-999,y:-999};

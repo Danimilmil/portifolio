@@ -97,8 +97,10 @@ nav a:hover,nav a.on{color:var(--tx);background:rgba(139,92,246,.14)}
 .go i{transition:transform .4s var(--e)}.pc:hover .go i{transform:translate(4px,-4px)}
 /* timeline */
 .tl{position:relative;display:grid;gap:18px;padding-left:30px}
-.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--v),transparent)}
-.tl .card::after{content:"";position:absolute;left:-30px;top:30px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--v);box-shadow:0 0 16px var(--v)}
+.tli{position:relative}
+.tli::before{content:"";position:absolute;left:-23px;top:45px;bottom:-48px;width:1px;background:rgba(167,139,250,.45)}
+.tli:last-child::before{display:none}
+.tl .card::after{content:"";position:absolute;left:-30px;top:30px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--v);box-shadow:0 0 12px rgba(139,92,246,.55);z-index:1}
 .tl .card{overflow:visible}
 /* contact */
 .cta{text-align:center;padding:clamp(40px,6vw,80px) var(--g);border-radius:32px;border:1px solid var(--ln2);background:radial-gradient(60% 90% at 50% 0,rgba(139,92,246,.3),transparent 70%),linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
@@ -106,13 +108,16 @@ nav a:hover,nav a.on{color:var(--tx);background:rgba(139,92,246,.14)}
 .cta .acts{justify-content:center}
 .btn i{font-size:1.1rem}
 /* footer */
-footer{border-top:1px solid var(--ln);padding:40px 0 100px;color:var(--mu);font-size:.9rem}
+footer{border-top:1px solid var(--ln);padding:40px 0 110px;color:var(--mu);font-size:.9rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
 footer ul{display:flex;flex-wrap:wrap;gap:6px 20px}footer a:hover{color:var(--tx)}
-.soc{display:flex;gap:10px}.soc a{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--ln);transition:.3s}
+.soc{display:flex;flex-wrap:nowrap;align-items:center;gap:12px}.soc a{flex:0 0 44px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:1.05rem;line-height:1;border:1px solid var(--ln2);background:rgba(255,255,255,.03);transition:transform .25s var(--e),background .25s,border-color .25s,color .25s}
 .soc a:hover{background:rgba(139,92,246,.18);border-color:var(--ln2);transform:translateY(-3px);color:var(--tx)}
-.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;background:#25d366;color:#fff;box-shadow:0 12px 30px -8px rgba(37,211,102,.7);transition:transform .3s var(--e)}
-.wa:hover{transform:scale(1.1) rotate(-6deg)}
+.qc{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;flex-direction:column;align-items:center;gap:10px}
+.qc-s{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:1rem;color:var(--tx);background:rgba(20,20,30,.92);border:1px solid var(--ln2);box-shadow:0 8px 20px -10px rgba(0,0,0,.8);transition:transform .25s var(--e),background .25s}
+.qc-s:hover{transform:translateY(-2px);background:rgba(139,92,246,.35)}
+.wa{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;background:#25d366;color:#fff;box-shadow:0 10px 24px -8px rgba(37,211,102,.65);transition:transform .3s var(--e)}
+.wa:hover{transform:scale(1.08)}
 .bar-p{position:fixed;inset:0 0 auto;height:2px;z-index:60;background:var(--grad);transform:scaleX(var(--p,0));transform-origin:0}
 /* reveal */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--e),transform .9s var(--e);transition-delay:var(--d,0ms)}
@@ -130,5 +135,28 @@ nav ul{flex-direction:column;gap:2px}nav a{padding:14px 12px;font-size:1.05rem;b
 @media(max-width:620px){
 .g4,.g3,.g2,.pg{grid-template-columns:1fr}
 .acts .btn{flex:1 1 100%}.card{padding:24px}
-footer .wrap{flex-direction:column;align-items:flex-start}}
+footer .wrap{flex-direction:column;align-items:center;text-align:center}footer ul{justify-content:center}}
+/* desempenho no celular */
+@media(max-width:900px),(hover:none){
+.glow{position:absolute;height:100vh}
+header.s,.chip,.n{backdrop-filter:none;-webkit-backdrop-filter:none}
+header.s{background:rgba(7,7,11,.94)}.chip{background:rgba(14,14,21,.94);animation:none}.n{background:rgba(7,7,11,.9)}
+nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(7,7,11,.98)}
+.ph::before{filter:none;background:radial-gradient(closest-side,rgba(139,92,246,.35),transparent)}
+.hero canvas{display:none}
+.js .rv{transition-duration:.45s}
+.qc{right:14px;bottom:14px;gap:8px}.qc-s{width:38px;height:38px}.wa{width:50px;height:50px;font-size:1.45rem}
+}
+html{-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+img{image-rendering:auto}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+/* cores das marcas e quadro de ferramentas */
+.tg .card:last-child{grid-column:1/-1}
+.tags .fa-html5{color:#e34f26}.tags .fa-css3-alt{color:#1572b6}.tags .fa-js{color:#f7df1e}.tags b{color:#3178c6}
+.tags .fa-react{color:#61dafb}.tags .fa-node-js{color:#5fa04e}.tags .fa-python{color:#ffd43b}.tags .fa-database{color:#4479a1}
+.tags .fa-linux{color:#fcc624}.tags .fa-docker{color:#2496ed}.tags .fa-git-alt{color:#f05032}.tags .fa-github{color:#fff}
+.tags .fa-code{color:#22a6f2}.tags .fa-figma{color:#f24e1e}.tags .fa-server{color:#c4b5fd}.tags .fa-mobile-screen-button{color:#61dafb}
+.soc a[aria-label=GitHub]{color:#fff}.soc a[aria-label=LinkedIn]{color:#0a66c2}.soc a[aria-label=Gmail]{color:#ea4335}.soc a[aria-label=WhatsApp]{color:#25d366}
+.soc a[aria-label=LinkedIn]:hover{background:#0a66c2;color:#fff;border-color:#0a66c2}.soc a[aria-label=Gmail]:hover{background:#ea4335;color:#fff;border-color:#ea4335}.soc a[aria-label=WhatsApp]:hover{background:#25d366;color:#fff;border-color:#25d366}
+.qc-s[aria-label=LinkedIn]{background:#0a66c2;border-color:#0a66c2;color:#fff}.qc-s[aria-label=Gmail]{background:#ea4335;border-color:#ea4335;color:#fff}
+@media(max-width:620px){.tags{gap:8px}.tags li{padding:8px 12px;font-size:.85rem}.tg .card{padding:20px}}
