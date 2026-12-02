@@ -232,11 +232,10 @@ img{image-rendering:auto}
   .cta .acts .btn{flex:none;width:100%;padding:0 12px;font-size:.9rem}
   .cta .acts .btn:first-child{grid-column:1/-1}
   .cta .acts .btn:last-child{grid-column:1/-1;justify-self:center;width:auto!important;min-width:62%;padding:0 28px}
-  footer{padding:34px 0 94px}
-  footer .wrap{padding-right:0}
+  footer{padding:34px 0 34px}
+  footer .wrap{padding-right:64px}
   footer .soc{display:none}
-  .qc{left:50%;right:auto;bottom:calc(12px + env(safe-area-inset-bottom));flex-direction:row;gap:7px;padding:7px 8px;border-radius:999px;transform:translateX(-50%);transition:transform .35s var(--e),opacity .25s,visibility .25s}
-  .qc.hide{transform:translate(-50%,calc(100% + 26px));opacity:0;visibility:hidden}
+  .qc{left:auto;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));flex-direction:column;gap:7px;padding:7px;border-radius:22px;transform:none;opacity:1;visibility:visible}
   .qc-s{width:42px;height:42px;border-radius:13px;font-size:1rem}
   .qc .wa{width:46px;height:46px;border-radius:14px;font-size:1.35rem}
   .qc a::before{display:none}

@@ -5,19 +5,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('#ano').innerHTML='&copy; '+new Date().getFullYear();
 
   // Header, progresso e link ativo
-  const hd=$('header'),bar=$('.bar-p'),links=$$('nav a'),secs=links.map(a=>$(a.getAttribute('href'))),qc=$('.qc');
-  let ly=scrollY;
+  const hd=$('header'),bar=$('.bar-p'),links=$$('nav a'),secs=links.map(a=>$(a.getAttribute('href')));
   const onScroll=()=>{
     const m=document.documentElement.scrollHeight-innerHeight;
     hd.classList.toggle('s',scrollY>30);
     bar.style.setProperty('--p',m>0?scrollY/m:0);
-    const dy=scrollY-ly;
-    if(Math.abs(dy)>6){
-      const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-8;
-      qc.classList.toggle('hide',scrollY<200||(dy>0&&scrollY>280&&!atEnd));
-      ly=scrollY;
-    }
-    if(scrollY<200)qc.classList.add('hide');
     let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});
     links.forEach((a,i)=>a.classList.toggle('on',i===cur));
   };
